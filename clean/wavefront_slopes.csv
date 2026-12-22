@@ -1,3 +1,0 @@
-file,model,sites,spacing_um,fit_start_ps,fit_end_ps,slope_um_per_ps,speed_um_per_ps,intercept_um,relative_error
-output_1/split_op_Saeed-polaritonmod.txt,output_1/polaritonmod.py,1001,0.036,0.012094422608636336,0.23584124086840855,-38.08613632203089,38.08613632203089,12.50503468650837,0.022709119211533325
-output_2/split_op_Saeed-polaritonmod.txt,output_2/polaritonmod.py,1001,0.036,0.012094422608636336,0.23584124086840855,-41.23175362207682,41.23175362207682,12.562463726884776,0.021920538344969882
