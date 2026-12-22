@@ -12,12 +12,12 @@ class parameters():
     c, π = 137.036, np.pi
     c = c/2.4
     eV = 1/27.2114
-    Nsite = 30001  # Number of sites
+    Nsite = 1001 #30001  # Number of sites reduced for tutorial purpose, but should be 30001 for real calculation
     Photoncut = 'full'
     dtN = 50
     dtE = dtN/5
-    NSteps =  220#int(0.1 * ps / dtN) # 0.1 ps
-    NTraj = 1 # number of initial state sampling
+    NSteps =  250 #220#int(0.1 * ps / dtN) # 0.1 ps
+    NTraj = 30 # number of initial state sampling
     M = 1.0 # nuclear mass
     nskip = 5
     Nlayer=1
@@ -30,9 +30,9 @@ class parameters():
     τ = 0 * 100/cm # Hopping integral contsant for cleane system
     β = 1052.8 # a.u. is 300K is 1052.8
     ω = 360/cm #(K/ms) ** 0.5 # Phonon frequency
-    γ = 1.46e-4 * 2 #1 * 1.1 *((ω)**1.5) * 0.0# 1000/(cm * Å)/ms**0.5
+    γ = 0 #1.46e-4  #* 2 #1 * 1.1 *((ω)**1.5) * 0.0# 1000/(cm * Å)/ms**0.5
     Γ = 0 # cavity loss
-    a = 12 * Å
+    a = 12 * Å * 30 # artificial size increase of lattice constant to reduce the number of sites
     az = 40 * Å  
     ϵ0 = 3.2 * eV
     mz = 1 # which photonic mode -- primary
@@ -68,27 +68,27 @@ class parameters():
     plt.plot((Rn - Rn[Nsite//2])*a, Rn*0 , 'b', lw = 4)
     plt.plot((1+Nsite//4)*a*np.sin(kz*np.arange(0, Lz, 1)), np.arange(0, Lz, 1), "r")
     plt.plot((Rn - Rn[Nsite//2])*1.2*a, Rn*0 + (Lz/2), '--b', lw = 2)
-    plt.savefig("Systemsetup.png")
-    print("initial state: ", initState)
-    print("N site = ", Nsite)
-    print("N Photon = ", N_Pht)
-    print("NStates = ", NStates)
-    print("Emin = ", np.round(Emin, 5))
-    print("β = ", β)
-    print("τ = ", np.round(τ, 5))
-    print("ϵ0 = ", np.round(ϵ0 * 27.2114,5))
-    print("g = ", np.round(g * 27.2114, 5), "LM coupling")
-    print("γ = ", np.round(γ,6))
-    print("ω (phonon) = ", np.round(ω * 27.2114, 5))
-    print("ω0 = ", np.round(ω0 * 27.2114,5))
-    print("kz = ", np.round(kz,5))
-    print("mz = ", mz)
-    print("Lz = ", np.round(Lz,2), ", az = ", np.round(az, 2), ", a = ", np.round(a, 2), ", N*a = ", np.round(Nsite*a,2))
-    print("NSteps = ", NSteps)
-    print("NTraj = ", NTraj)
-    print("dtN = ", np.round(dtN,4), ", dtE = ", np.round(dtE,4))
+    # plt.savefig("Systemsetup.png")
+    # print("initial state: ", initState)
+    # print("N site = ", Nsite)
+    # print("N Photon = ", N_Pht)
+    # print("NStates = ", NStates)
+    # print("Emin = ", np.round(Emin, 5))
+    # print("β = ", β)
+    # print("τ = ", np.round(τ, 5))
+    # print("ϵ0 = ", np.round(ϵ0 * 27.2114,5))
+    # print("g = ", np.round(g * 27.2114, 5), "LM coupling")
+    # print("γ = ", np.round(γ,6))
+    # print("ω (phonon) = ", np.round(ω * 27.2114, 5))
+    # print("ω0 = ", np.round(ω0 * 27.2114,5))
+    # print("kz = ", np.round(kz,5))
+    # print("mz = ", mz)
+    # print("Lz = ", np.round(Lz,2), ", az = ", np.round(az, 2), ", a = ", np.round(a, 2), ", N*a = ", np.round(Nsite*a,2))
+    # print("NSteps = ", NSteps)
+    # print("NTraj = ", NTraj)
+    # print("dtN = ", np.round(dtN,4), ", dtE = ", np.round(dtE,4))
     #parameters for MC initialization of wave function(defined by user)
-    E0=2.90 *eV
+    E0=2.60 *eV #2.90 eV
     dE=0.025*eV
     ntry=150000
     branch=0

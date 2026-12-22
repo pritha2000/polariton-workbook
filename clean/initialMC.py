@@ -37,7 +37,7 @@ model_ =  getInput(inputtxt,"Model")
 exec(f"import {model_} as model")# explicitly executes a string as a python code
 #-------------------------
 
-os.system("mkdir -p InitialStates")
+#os.system("mkdir -p InitialStates")
 
 par = model.parameters() 
 
@@ -125,17 +125,17 @@ def initElectronicOPT(param, ntry = 50000):
     c = ψex
     aFull =  np.zeros((Nsite), dtype='complex128')
     aFull[idx] = a
-    plt.savefig(f'./InitialStates/Convergance_E0={param.E0 / param.eV:.2f}_dE={int(param.dE / param.eV * 1000)}.png')
-    ax, fig = plt.subplots()
-    plt.plot(abs(ψex)**2, 'r')
-    plt.suptitle('Photon')
-    plt.savefig(f'./InitialStates/Photonabswf_E0={param.E0 / param.eV:.2f}_dE={int(param.dE / param.eV * 1000)}.png')
-    print("exciton state saved")
-    ax, fig = plt.subplots()
-    plt.plot(abs(np.fft.ifft(Cik[1,:], norm='ortho'))**2, 'r')
-    plt.suptitle('Exciton')
-    plt.savefig(f'./InitialStates/Excitonabswf_E0={param.E0 / param.eV:.2f}_dE={int(param.dE / param.eV * 1000)}.png')
-    print("Photon state saved")
+    # plt.savefig(f'./InitialStates/Convergance_E0={param.E0 / param.eV:.2f}_dE={int(param.dE / param.eV * 1000)}.png')
+    # ax, fig = plt.subplots()
+    # plt.plot(abs(ψex)**2, 'r')
+    # plt.suptitle('Photon')
+    # plt.savefig(f'./InitialStates/Photonabswf_E0={param.E0 / param.eV:.2f}_dE={int(param.dE / param.eV * 1000)}.png')
+    # print("exciton state saved")
+    # ax, fig = plt.subplots()
+    # plt.plot(abs(np.fft.ifft(Cik[1,:], norm='ortho'))**2, 'r')
+    # plt.suptitle('Exciton')
+    # plt.savefig(f'./InitialStates/Excitonabswf_E0={param.E0 / param.eV:.2f}_dE={int(param.dE / param.eV * 1000)}.png')
+    # print("Photon state saved")
     return aFull,  c
 
 def initElectronic(param, OPT = True, c = 0, a = 0):
@@ -165,6 +165,6 @@ if  __name__ == "__main__":
         exec(f"par.{p.split('=')[0].split('$')[1]} = {p.split('=')[1].split('#')[0]}")
         print(f"Overriding parameters: {p.split('=')[0].split('$')[1]} = {p.split('=')[1].split('#')[0]}")
     a, c = initElectronicOPT(par, par.ntry)
-    ψ, c  = initElectronic(par, par.ntry, False, a ) 
-    np.save(f'InitState.npy', ψ)
+    ψ, c  = initElectronic(par, OPT =False, c=c, a=a ) 
+    np.save(f'../InitState.npy', ψ)
     

@@ -1,7 +1,7 @@
 Model                = polaritonmod
 Method               = split_op_Saeed
 
-System               = slurm   #/htcondor/pc
+System               = pc   #/htcondor/pc/slurm
 Cpus                 = 1
 
 # variables that start with $ override the defaults in the model file

@@ -1,5 +1,18 @@
 import os,sys 
-sys.path.append(os.popen("pwd").read().replace("\n","")+"/Model")
+import shutil
+from pathlib import Path
+
+# Locate clean directory
+ROOT = Path(__file__).resolve().parent
+WORKDIR = ROOT / "clean"
+
+# Switch working directory
+os.chdir(WORKDIR)
+
+# Import model parameters
+sys.path.insert(0, str(WORKDIR / "Model"))
+
+
 def getInput(input,key):
     try:
         txt = [i for i in input if i.find(key)!=-1][0].split("=")[1].split("#", 1)[0].replace("\n","")
@@ -17,19 +30,28 @@ except:
 
 print(f"Reading {inputfile}")
 
-fold = 'output'
-try :
-    fold = sys.argv[2]
-
-except: 
-    pass
 
 # System
-system = getInput(input,"System")
+system = getInput(input, "System")
+model = getInput(input, "Model")
 
-os.system(f"rm -rf {fold}")
-os.system(f"mkdir -p {fold}")
+# Automatically create a new output directory
+i = 1
 
+while True:
+    fold = f"../output_{i}"
+
+    try:
+        os.mkdir(fold)
+        break
+    except FileExistsError:
+        i += 1
+
+print(f"Saving simulation results in {fold}")
+
+# Save simulation parameters for reproducibility
+shutil.copy2(inputfile, fold)
+shutil.copy2(f"Model/{model}.py", fold)
 # SLURM
 if system == "slurm" or system == "htcondor":
     print (f"Running jobs in a {system}")
